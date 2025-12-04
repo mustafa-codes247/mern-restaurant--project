@@ -1,0 +1,764 @@
+/* ****************************** */
+/* GLOBAL CSS FILE */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import Font */
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600&display=swap");
+
+/* Global Reset (Customizing Tailwind base) */
+* {
+    /* box-sizing: border-box; is handled by Tailwind's base */
+   
+    font-family: theme('fontFamily.oswald'); 
+}
+* {
+    @apply overflow-x-hidden m-0 p-0; 
+}
+::-webkit-scrollbar {
+    display: none;
+}
+
+.heading {
+    @apply font-light text-6xl text-gray-111; 
+    font-size: 4rem;
+}
+.max-530 .heading {
+    @apply text-5xl;
+}
+
+
+/********************** NAV STYLING **************************/
+.nav-container {
+    @apply flex max-w-1500 min-w-1500 px-2.5 py-6 pb-10 mb-6 justify-between relative items-center rounded-br-md rounded-bl-md; 
+    padding-top: 25px;
+    padding-bottom: 40px;
+    /* nav */
+}
+.nav-container::after {
+    content: "";
+    @apply absolute h-px bottom-0 left-0 w-full bg-gray-custom-light;
+    height: 0.6px;
+    /* nav::after */
+}
+
+.nav-logo {
+    @apply flex-1 flex items-center text-3xl;
+    /* nav .logo */
+}
+
+.nav-links-wrapper {
+    @apply flex-[2] flex justify-between items-center;
+}
+
+.nav-links {
+    @apply flex gap-6; 
+}
+.nav-links a {
+    @apply no-underline text-gray-555 text-xl font-light tracking-wide; /* color: #555; font-size: 20px; font-weight: 300; letter-spacing: 1.4px; */
+    letter-spacing: 1.4px;
+}
+.nav-links a:hover {
+    @apply text-gray-222 transition duration-300 cursor-pointer; /* color: #222; transition: 0.3s; */
+}
+
+.nav-menu-btn {
+    @apply px-5 py-2 text-black bg-transparent border border-gray-333 rounded-xl text-base; /* padding: 8px 20px; border-radius: 20px; font-size: 16px; */
+}
+.nav-menu-btn:hover {
+    @apply text-white bg-gray-222 transition duration-300 cursor-pointer;
+}
+
+.nav-hamburger {
+    @apply hidden;
+}
+
+/* Media Queries for Navigation */
+.max-1520 .nav-container {
+    @apply min-w-full px-5 py-6 pb-10; /* min-width: 100%; padding: 25px 20px 40px 20px; */
+}
+.max-1100 .nav-container {
+    @apply z-20 static bg-white/[.39] px-7 py-2.5; /* position: unset; background: #ffffff63; padding: 10px 30px; */
+    background: #ffffff63;
+}
+.max-1100 .nav-container::after {
+    @apply hidden;
+}
+.max-1100 .nav-hamburger {
+    @apply flex;
+}
+.max-1100 .nav-links-wrapper {
+    @apply absolute flex-col top-[-100%] bg-white w-full left-0 px-2 py-4 z-[-1] transition duration-300; /* top: -100%; background: #fff; padding: 15px 7.5px; z-index: -1; */
+    padding-left: 7.5px;
+    padding-right: 7.5px;
+}
+/* This class is for the JavaScript toggle */
+.showmenu {
+    @apply absolute flex-col top-[67px] bg-white w-full left-0 px-2 py-4 transition duration-300 mr-8 rounded-tr-md rounded-tl-md; /* top: 67px; padding: 15px 7.5px; width: 96.7vw; margin-right: 30px; border-top-right-radius: 7px; border-top-left-radius: 7px; */
+    width: 96.7vw;
+    margin-right: 30px;
+    padding-left: 7.5px;
+    padding-right: 7.5px;
+}
+.showmenu .nav-links {
+    @apply flex-col text-center;
+}
+.showmenu .nav-menu-btn {
+    @apply mt-5; /* margin-top: 20px; */
+}
+.max-800 .showmenu {
+    width: 96vw;
+}
+.max-650 .showmenu {
+    @apply m-0 w-full rounded-none; /* margin: 0; width: 100%; border-radius: 0; */
+}
+
+
+
+/********************** HERO SECTION STYLING **************************/
+.heroSection {
+    @apply flex flex-col min-h-screen justify-between items-center bg-[url('/background.svg')] bg-no-repeat bg-cover bg-right px-4; /* min-height: 80vh; padding: 0 15px; */
+    min-height: 80vh; 
+}
+.heroSection-container {
+    @apply flex max-w-1200 min-w-1200;
+}
+
+.heroSection-banner-first {
+    @apply flex-[2] flex flex-wrap;
+}
+
+.heroSection-largeBox {
+    @apply w-full;
+}
+
+.heroSection-combined-boxes {
+    @apply flex w-full;
+}
+
+.heroSection-title {
+    @apply text-[8.5rem] font-extralight; /* font-size: 8.5rem; font-weight: 200; */
+    font-size: 8.5rem;
+}
+
+.heroSection-textAndLogo {
+    @apply w-1/2;
+}
+
+.heroSection-textWithSvg {
+    @apply relative;
+}
+
+.heroSection-textWithSvg img {
+    @apply absolute right-0 top-0;
+}
+
+.heroSection-banner-first .dishes_title {
+    @apply hidden;
+}
+
+.heroSection-banner-first .imageBox {
+    @apply w-1/2;
+}
+
+.heroSection-banner-last .imageBox {
+    @apply w-full;
+}
+
+.heroSection-imageBox img {
+    @apply w-[300px] h-[385px]; /* width: 300px; height: 385px; */
+}
+
+.heroSection-banner-last .imageBox {
+    @apply text-right;
+}
+
+.heroSection-banner-last {
+    @apply flex-1;
+}
+
+/* Media Queries for Hero Section */
+.max-1280 .heroSection-container {
+    @apply w-full min-w-fit px-5 py-8; /* min-width: fit-content; padding: 30px 20px; */
+}
+.max-1072 .heroSection-title {
+    font-size: 6.5rem;
+}
+.max-1072 .heroSection-imageBox img {
+    @apply w-[250px] h-[335px]; /* width: 250px; height: 335px; */
+}
+.max-880 .heroSection-title {
+    @apply text-6xl; /* font-size: 6rem; */
+    font-size: 6rem;
+}
+.max-880 .heroSection-imageBox img {
+    @apply h-[265px]; /* height: 265px; */
+}
+
+.max-830 .heroSection-banner-last .imageBox {
+    @apply h-[350px];
+}
+.max-830 .heroSection-banner-last .imageBox img {
+    @apply hidden;
+}
+.max-830 .heroSection-combined-boxes {
+    @apply flex-col-reverse;
+}
+.max-830 .heroSection-textAndLogo {
+    @apply w-full text-right;
+}
+.max-830 .heroSection-textAndLogo .heroSection-title,
+.max-830 .heroSection-textAndLogo .logo {
+    @apply mr-[15]; /* margin-right: 60px; */
+}
+.max-830 .heroSection-banner-last .dishes_title {
+    @apply mt-[65px]; /* margin-top: 65px; */
+}
+.max-830 .heroSection-imageBox img {
+    @apply w-full;
+}
+
+.max-720 .heroSection-title {
+    font-size: 4.5rem;
+}
+
+.max-520 .heroSection-banner-last .dishes_title {
+    @apply hidden;
+}
+.max-520 .heroSection-banner-first .dishes_title {
+    @apply block;
+}
+.max-520 .heroSection-banner-first {
+    @apply w-full;
+}
+.max-520 .heroSection-banner-last {
+    @apply hidden;
+}
+.max-520 .heroSection-title {
+    @apply text-center;
+}
+.max-520 .heroSection-textAndLogo .heroSection-title,
+.max-520 .heroSection-textAndLogo .logo {
+    @apply mr-0;
+}
+.max-520 .heroSection-textWithSvg {
+    @apply w-fit mx-auto;
+}
+.max-520 .heroSection-textAndLogo {
+    @apply text-center;
+}
+.max-520 .heroSection-banner-first .imageBox {
+    @apply w-full text-center;
+}
+.max-520 .heroSection-banner-first .imageBox img {
+    @apply w-[290px] h-[350px]; /* width: 290px; height: 350px; */
+}
+
+.max-650 .heroSection {
+    @apply p-0;
+}
+
+.max-330 .heroSection-banner-first .imageBox img {
+    @apply w-full h-auto;
+}
+
+
+
+/******************* ABOUT US COMPONENT STYLING **************/
+.about {
+    @apply flex min-h-screen justify-center items-center bg-bg-about; /* min-height: 100vh; background-color: #f9fbf2; */
+}
+
+.about-container {
+    @apply max-w-1500 min-w-1500 flex;
+}
+
+.about-banner {
+    @apply flex-1 flex flex-col justify-evenly;
+}
+
+.about-banner img {
+    @apply w-full;
+}
+
+.about-banner-mid {
+    @apply w-[65%] text-lg font-light tracking-wider leading-relaxed; /* width: 65%; font-size: 18px; font-weight: 300; letter-spacing: 2px; word-spacing: 5px; */
+    letter-spacing: 2px;
+    word-spacing: 5px;
+}
+
+.about-banner-top p {
+    @apply text-lg font-normal text-gray-111 tracking-wider; /* font-size: 18px; font-weight: 400; letter-spacing: 2px; */
+    letter-spacing: 2px;
+}
+
+.about-banner a {
+    @apply border border-black px-7 py-2 rounded-full flex w-fit items-center justify-center no-underline text-gray-111 text-base; /* padding: 8px 28px; border-radius: 30px; font-size: 15px; */
+}
+
+.about-banner a span {
+    @apply ml-4 p-1.5 bg-gray-111 rounded-full text-white; /* margin-left: 1rem; padding: 6px; */
+}
+
+.about-banner a:hover {
+    @apply text-white bg-gray-111 transition ease-in-out duration-300;
+}
+
+.about-banner a:hover span {
+    @apply bg-white text-gray-111;
+}
+
+/* Media Queries for About Section */
+.max-1520 .about {
+    @apply px-5 py-8; /* padding: 30px 20px; */
+}
+.max-1520 .about-container {
+    @apply min-w-fit;
+}
+
+.max-1050 .about-banner:first-child {
+    @apply pr-8; /* padding-right: 30px; */
+}
+.max-1050 .about-banner-mid {
+    @apply w-full my-5; /* width: 100%; margin: 20px 0; */
+}
+
+.max-786 .about-container {
+    @apply flex-col-reverse;
+}
+.max-786 .about-banner img {
+    @apply w-[400px] mx-auto mb-10; /* width: 400px; margin-bottom: 40px; */
+}
+.max-786 .about-banner:first-child {
+    @apply p-0;
+}
+
+.max-450 .about-banner img {
+    @apply w-full;
+}
+
+
+
+/* QUALITIES COMPONENT STYLING */
+.qualities {
+    @apply flex h-fit py-[75px] px-5 justify-center items-center;
+    height: fit-content;
+    padding-top: 75px; /* Using an arbitrary value, as 75px is non-standard */
+}
+
+.qualities-container {
+    @apply min-w-1500 max-w-1500 flex flex-wrap;
+}
+
+.qualities-card {
+    @apply flex-1 flex flex-col items-center text-center px-[100px];
+    padding-left: 100px; /* Using arbitrary values for large, unique padding */
+    padding-right: 100px; 
+}
+
+.qualities-card img {
+    @apply mb-6; /* margin-bottom: 25px; */
+    margin-bottom: 25px; /* Using a manual value for 25px deviation */
+}
+
+.qualities-card .title {
+    @apply text-3xl font-extrabold text-gray-111 mb-3; /* font-size: 1.8rem; font-weight: 700; */
+    font-size: 1.8rem; /* Use a manual value if 3xl isn't the precise 1.8rem */
+}
+
+.qualities-card .description {
+    @apply text-lg text-gray-333 font-light; /* font-size: 18px; color: #333; font-weight: 300; */
+}
+
+/* Media Queries for Qualities */
+.max-1520 .qualities-container {
+    @apply min-w-full px-5 py-8;
+}
+
+.max-1190 .qualities-card .title {
+    @apply text-xl; /* font-size: 1.4rem; */
+    font-size: 1.4rem;
+}
+
+.max-1080 .qualities-card {
+    @apply px-7; /* padding: 0 30px; */
+}
+.max-1080 .qualities-container {
+    @apply p-0;
+}
+
+.max-635 .qualities-card {
+    @apply flex-none w-[400px] p-0 mx-auto mb-10; /* width: 400px; margin-bottom: 40px; */
+}
+
+.max-485 .qualities-card {
+    @apply w-full;
+}
+
+
+/* MENU COMPONENT STYLING */
+.menu {
+    @apply flex min-h-screen justify-center items-center py-[50px] px-5;
+    min-height: 100vh;
+}
+
+.menu-container {
+    @apply max-w-1500 min-w-1500 flex flex-col items-center;
+}
+
+.menu-heading-section {
+    @apply text-center mb-3; /* margin-bottom: 12px; */
+}
+
+.menu-heading-section p {
+    @apply text-gray-333 text-lg font-light; /* color: #333; font-size: 18px; font-weight: 300; */
+}
+
+.dishes-container {
+    @apply flex flex-wrap;
+}
+
+.dishes-card {
+    /* Replaced 12.5px with custom spacing-12.5 from config, and 20px padding with p-5 */
+    @apply w-1/4 relative p-5 pb-3 mb-3; 
+    padding-left: 12.5px;
+    padding-right: 12.5px;
+}
+
+.dishes-card img {
+    @apply w-full h-[370px]; /* height: 370px; */
+}
+
+.dishes-card h3 {
+    @apply text-2xl font-medium; /* font-size: 1.5rem; font-weight: 500; */
+    font-size: 1.5rem;
+}
+
+.dishes-card button {
+    /* Padding/Positioning for absolute button */
+    @apply absolute top-[40px] left-6 px-5 py-2 text-white border-none rounded-xl text-base;
+    /* Custom gradient background: you may need a custom utility or hardcode it */
+    background: linear-gradient(186deg, black, #7e7a7a8a); 
+}
+
+.dishes-card:hover img {
+    @apply transition duration-300 scale-105; /* transition: 0.3s; transform: scale(1.03); */
+}
+
+/* Media Queries for Menu */
+.max-1520 .menu-container {
+    @apply min-w-full;
+}
+
+.max-1200 .dishes-card img {
+    @apply h-[325px];
+}
+.max-1200 .dishes-card h3 {
+    @apply text-xl; /* font-size: 1.3rem; */
+    font-size: 1.3rem;
+}
+
+.max-1000 .dishes-card {
+    @apply w-1/2;
+}
+.max-1000 .dishes-card img {
+    @apply h-auto;
+}
+.max-1000 .dishes-card h3 {
+    @apply text-2xl; /* font-size: 1.6rem; */
+    font-size: 1.6rem;
+}
+
+.max-600 .dishes-card h3 {
+    @apply text-lg; /* font-size: 1.2rem; */
+    font-size: 1.2rem;
+}
+
+.max-450 .dishes-card {
+    @apply w-full p-5; /* padding: 20px 0; */
+}
+
+
+/* TEAM COMPONENT STYLING */
+.team {
+    @apply flex min-h-[60vh] justify-center items-center p-5;
+    min-height: 60vh;
+}
+
+.team-container {
+    @apply max-w-1500 min-w-1500 flex flex-col items-center;
+}
+
+.team-heading-section {
+    @apply text-center mb-3;
+}
+
+.team-heading-section p {
+    @apply text-gray-333 text-lg font-light mb-6; /* margin-bottom: 1.5rem; */
+}
+
+.team-container-inner {
+    @apply flex flex-wrap w-full;
+}
+
+.team-card {
+    @apply w-1/4 p-5 mb-3 flex flex-col items-center;
+}
+
+.team-card img {
+    @apply w-[175px] mb-4; /* width: 175px; margin-bottom: 1rem; */
+}
+
+.team-card h3 {
+    @apply text-2xl; /* font-size: 1.5rem; */
+    font-size: 1.5rem;
+}
+
+.team-card p {
+    @apply text-lg font-light text-gray-333;
+}
+
+/* Media Queries for Team */
+.max-1520 .team-container {
+    @apply min-w-full;
+}
+
+.max-1050 .team-card img {
+    @apply w-[135px];
+}
+
+.max-910 .team-card h3 {
+    @apply text-xl; /* font-size: 1.3rem; */
+    font-size: 1.3rem;
+}
+
+.max-810 .team-card {
+    @apply w-1/2;
+}
+.max-810 .team-card img {
+    @apply w-[220px];
+}
+
+.max-550 .team-card {
+    @apply w-full;
+}
+.max-550 .team-card img {
+    @apply w-[150px];
+}
+
+
+
+/* FOOTER STYLING */
+footer {
+    @apply bg-bg-about flex justify-center items-center h-fit pt-5 px-5 pb-2.5;
+}
+
+.footer-container {
+    @apply max-w-1500 min-w-1500 flex flex-col;
+}
+
+.footer-banner-top {
+    @apply flex justify-between pb-8 mb-5 relative; /* padding-bottom: 30px; margin-bottom: 20px; */
+}
+
+.footer-banner-top::after {
+    content: "";
+    @apply absolute bottom-0 w-full h-px bg-gray-111; /* height: 3px; */
+    height: 3px;
+}
+
+.footer-banner-top .left {
+    @apply text-3xl; /* font-size: 1.75rem; */
+    font-size: 1.75rem;
+}
+
+.footer-banner-bottom .left {
+    @apply text-lg text-gray-333;
+}
+
+.footer-banner-bottom .left a {
+    @apply text-gray-333;
+}
+
+.footer-banner-bottom .left a:hover {
+    @apply text-gray-111 transition duration-300 font-bold;
+}
+
+.footer-banner-right {
+    @apply text-right text-lg text-gray-333;
+}
+
+/* Media Queries for Footer */
+.max-1520 .footer-container {
+    @apply min-w-full px-5;
+}
+
+.max-530 .footer-banner-top {
+    @apply flex-col gap-4;
+}
+.max-530 .footer-banner-top .left,
+.max-530 .footer-banner-right {
+    @apply text-center;
+}
+.max-530 .footer-banner-bottom {
+    @apply flex-col text-center gap-2;
+}
+
+/* RESERVATION COMPONENT STYLING */
+.reservation {
+    @apply flex min-h-[75vh] py-8 px-5 justify-center items-center bg-[url('/reserve.svg')] bg-no-repeat bg-cover bg-right;
+    min-height: 75vh;
+}
+
+.reservation-container {
+    @apply max-w-1500 min-w-1500 flex;
+}
+
+.reservation-banner {
+    @apply w-1/2 p-12;
+}
+
+.reservation-form-box {
+    /* Custom shadow is hardcoded as it's non-standard */
+    @apply w-[400px] bg-white h-full p-5 shadow-2xl;
+    box-shadow: -1px 0px 37px 0px rgba(152, 87, 191, 0.75);
+    width: 400px;
+}
+
+.reservation-form-box form div {
+    @apply flex gap-6 mb-5;
+}
+
+.reservation-form-box form div input {
+    @apply flex-1 p-1.5 text-base font-light border-none border-b border-gray-333 bg-transparent;
+}
+
+.reservation-form-box form input[type="email"],
+.reservation-form-box form input[type="number"] {
+    @apply w-full mb-5 p-1.5 text-base font-light border-none border-b border-gray-333 bg-transparent;
+}
+
+.reservation-form-box form div input:focus,
+.reservation-form-box form input[type="number"]:focus,
+.reservation-form-box form input[type="email"]:focus {
+    @apply outline-none border-b-2 border-sky-400;
+}
+
+.reservation-form-box form div input::placeholder {
+    @apply text-gray-222;
+}
+
+.reservation-form-box h1 {
+    @apply font-extralight text-4xl text-gray-111 text-center; /* font-size: 2.75rem; */
+    font-size: 2.75rem;
+}
+
+.reservation-form-box p {
+    @apply text-gray-333 text-lg font-light text-center mb-8;
+}
+
+.reservation-banner-first {
+    @apply flex justify-center;
+}
+
+.reservation-banner img {
+    @apply w-[550px];
+}
+
+.reservation-form-box form button {
+    @apply border border-black px-9 py-2 rounded-full flex w-fit mx-auto items-center justify-center no-underline text-gray-111 text-sm bg-transparent mt-8;
+}
+
+.reservation-form-box form button span {
+    @apply ml-4 p-0.5 bg-gray-111 rounded-full text-white; /* padding: 3px; */
+}
+
+/* Media Queries for Reservation */
+.max-1520 .reservation-container {
+    @apply min-w-full;
+}
+
+.max-1040 .reservation-banner {
+    @apply p-5;
+}
+
+.max-1350 .reservation-banner img {
+    width: 42vw;
+}
+
+.max-885 .reservation-container {
+    @apply flex-col gap-8;
+}
+.max-885 .reservation-banner img {
+    width: 70vw;
+}
+.max-885 .reservation-banner {
+    @apply w-full flex justify-center;
+}
+
+.max-660 .reservation-banner img {
+    @apply w-full;
+}
+
+.max-450 .reservation-form-box {
+    @apply w-full;
+}
+.max-450 .reservation-form-box h1 {
+    @apply text-3xl; /* font-size: 2rem; */
+}
+
+.max-325 .reservation-form-box h1 {
+    @apply text-2xl; /* font-size: 1.6rem; */
+}
+
+
+/* NOT FOUND PAGE STYLING */
+.notFound {
+    @apply flex min-h-screen justify-center items-center bg-[url('/background.svg')] bg-no-repeat bg-cover bg-right;
+}
+
+.notFound-container {
+    @apply max-w-1500 text-center;
+}
+
+.notFound-container img {
+    @apply mb-8; /* margin-bottom: 2rem; */
+}
+
+.notFound-container h1 {
+    @apply text-4xl font-light text-gray-222 mb-2; /* font-size: 2.75rem; font-weight: 300; */
+    font-size: 2.75rem;
+}
+
+.notFound-container p {
+    @apply text-lg font-light text-gray-555 mb-6; /* margin-bottom: 1.5rem; */
+}
+
+.notFound-container a {
+    @apply border border-black px-7 py-2 rounded-full flex w-fit mx-auto items-center justify-center no-underline text-gray-111 text-base;
+}
+
+.notFound-container a span {
+    @apply ml-4 p-1.5 bg-gray-111 rounded-full text-white;
+}
+
+.notFound-container a:hover {
+    @apply text-white bg-gray-111 transition ease-in-out duration-300;
+}
+
+.notFound-container a:hover span {
+    @apply bg-white text-gray-111;
+}
+
+/* Media Queries for Not Found */
+.max-600 .notFound {
+    @apply px-5 py-8;
+}
+.max-600 .notFound-container img {
+    @apply w-full;
+}
+.max-600 .notFound-container h1 {
+    @apply text-3xl; /* font-size: 1.75rem; */
+    font-size: 1.75rem;
+}
